@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>تحليل النص</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        textarea {
+            width: 400px;
+            height: 150px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>تحليل النص</h2>
+
+<textarea id="textInput" placeholder="اكتب النص هنا..."></textarea>
+<br>
+
+<button onclick="analyzeText()">حلل النص</button>
+
+<div id="result"></div>
+
+<script>
+function analyzeText() {
+
+    let text = document.getElementById("textInput").value.trim();
+
+    if (text === "") {
+        document.getElementById("result").innerHTML = "الرجاء إدخال نص.";
+        return;
+    }
+
+    let words = text.split(/\s+/);
+
+    let longestWord = "";
+
+    for (let i = 0; i < words.length; i++) {
+        if (words[i].length > longestWord.length) {
+            longestWord = words[i];
+        }
+    }
+
+    document.getElementById("result").innerHTML =
+        "<p><b>إجمالي الكلمات:</b> " + words.length + "</p>" +
+        "<p><b>أطول كلمة:</b> " + longestWord + "</p>";
+}
+</script>
+
+</body>
+</html>
